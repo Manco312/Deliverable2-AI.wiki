@@ -288,3 +288,27 @@ Estos elementos combinados forman un perfil clínico claro de riesgo alto, por l
 
 3. **Si se empeoran aún más los síntomas (bajar MMSE a <15, aumentar ADL a 15, más variables =1)**  
    - El modelo clasificaría con mayor seguridad en **Alzheimer (1)**.
+
+## 6. Investigación Estrategias
+
+**K-Fold Cross Validation**
+El método **K-Fold Cross Validation** consiste en dividir el conjunto de datos en *K particiones (folds)* de igual tamaño. El modelo se entrena *K veces*, utilizando en cada iteración *K-1 particiones* para entrenamiento y la partición restante para validación. Al final, se promedian las métricas obtenidas en cada iteración.  
+- **Ventajas**: ofrece una estimación más estable y confiable del rendimiento del modelo, ya que todos los datos participan tanto en el entrenamiento como en la validación.  
+- **Desventajas**: es más costoso computacionalmente porque el modelo debe entrenarse varias veces.  
+
+**Leave-One-Out Cross Validation (LOOCV)**
+Es un caso extremo del K-Fold en el que **K es igual al número de instancias del dataset**. En cada iteración, se usa un solo dato para validación y todos los demás para entrenamiento.  
+- **Ventajas**: aprovecha al máximo los datos disponibles para entrenamiento y ofrece una evaluación casi imparcial.  
+- **Desventajas**: tiene un costo computacional muy alto y puede generar alta varianza si el dataset contiene ruido.  
+
+**Aplicabilidad al dataset elegido**
+El dataset de Alzheimer utilizado contiene un número moderado de instancias (no es ni extremadamente grande ni demasiado pequeño). Por ello:  
+- **K-Fold Cross Validation (por ejemplo con K=5 o K=10)** es **aplicable y recomendable**, ya que permite obtener una mejor estimación del rendimiento de los modelos sin perder demasiada eficiencia computacional.  
+- **LOOCV** también sería aplicable, pero debido a su elevado costo computacional y posible sensibilidad al ruido, no es la mejor opción en este caso.  
+
+**Beneficios frente al esquema tradicional (train/val/test)**
+- **Mayor uso de los datos**: en lugar de dejar fija una partición de validación, cada observación se usa tanto para entrenar como para validar.  
+- **Estimación más robusta**: se reducen las variaciones debidas a cómo se haya dividido el dataset.  
+- **Mejor comparación entre modelos**: al tener métricas más estables, se facilita la selección del mejor modelo de manera objetiva.  
+
+En conclusión, para el dataset de Alzheimer, **K-Fold Cross Validation** sería la estrategia más beneficiosa frente al esquema tradicional, ya que optimiza el uso de los datos y brinda una evaluación más confiable de los modelos.
