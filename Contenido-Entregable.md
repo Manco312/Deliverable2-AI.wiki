@@ -292,17 +292,21 @@ Estos elementos combinados forman un perfil clínico claro de riesgo alto, por l
 ## 6. Investigación Estrategias
 
 **K-Fold Cross Validation**
+
 El método **K-Fold Cross Validation** consiste en dividir el conjunto de datos en *K particiones (folds)* de igual tamaño. El modelo se entrena *K veces*, utilizando en cada iteración *K-1 particiones* para entrenamiento y la partición restante para validación. Al final, se promedian las métricas obtenidas en cada iteración. Es más costoso computacionalmente debido a que se entrena varias veces el modelo.  
 
 **Leave-One-Out Cross Validation (LOOCV)**
+
 Es un caso extremo del K-Fold en el que **K es igual al número de instancias del dataset**. En cada iteración, se usa un solo dato para validación y todos los demás para entrenamiento. La desventaja de esta estrategia es que tiene un costo computacional muy alto y puede generar alta varianza si no se elimina el ruido del dataset.
 
 **Aplicabilidad al dataset elegido**
+
 El dataset de Alzheimer utilizado contiene un número moderado de instancias (no es ni extremadamente grande ni demasiado pequeño). Por ello:  
 - **K-Fold Cross Validation (por ejemplo con K=5 o K=10)** es **aplicable y recomendable**, ya que permite obtener una mejor estimación del rendimiento de los modelos sin perder demasiada eficiencia computacional.  
 - **LOOCV** también sería aplicable, pero debido a su elevado costo computacional y posible sensibilidad al ruido, no es la mejor opción en este caso.  
 
 **Beneficios frente al esquema tradicional (train/val/test)** 
+
 - Un mayor uso de las observaciones del dataset a la hora de realizar los procedimientos anteriores a la predicción.
 - Se reducen las variaciones debidas a cómo se haya dividido el dataset.  
 - Al tener métricas más estables, se facilita la selección del mejor modelo de manera objetiva.  
