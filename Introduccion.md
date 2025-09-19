@@ -1,4 +1,4 @@
-Este proyecto aborda el uso de **algoritmos de Machine Learning** y **Redes Neuronales** para la detección y análisis del Alzheimer a partir de un conjunto de datos clínicos.  
+Este entregable aborda el uso de **algoritmos de Machine Learning** y **Redes Neuronales** para la detección y análisis del Alzheimer a partir de un conjunto de datos clínicos.  
 
 En la primera parte, se realiza un **preprocesamiento de los datos** que incluye la normalización de variables numéricas, la codificación de variables y la preparación de los datos para los distintos modelos. Posteriormente, se entrenan y evalúan algoritmos clásicos como **k-Nearest Neighbors (k-NN)** y **Random Forest**, analizando su rendimiento en términos de **accuracy** y **F1-score**, además de representar los resultados mediante **matrices de confusión**.  
 
